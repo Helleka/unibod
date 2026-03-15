@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>unibod — real food for complex bodies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1B4332;
+    --green-mid: #2D6A4F;
+    --green-light: #B7E4C7;
+    --gold: #D4AF37;
+    --gold-light: #FFF3CD;
+    --cream: #FDF6EC;
+    --amber: #E76F51;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(253,246,236,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(45,106,79,0.12);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--green-deep);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-mid); }
+  .nav-cta {
+    background: var(--green-mid); color: white;
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-deep); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    gap: 4rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .hero-text { animation: fadeUp 0.8s ease both; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold-light); color: var(--green-deep);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--green-deep);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; color: var(--amber); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-proof {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .proof-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: white; border: 1px solid rgba(45,106,79,0.2);
+    padding: 0.5rem 1rem; border-radius: 100px;
+    font-size: 0.82rem; color: var(--green-deep); font-weight: 500;
+  }
+  .proof-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); }
+
+  .hero-cta-group { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--green-mid); color: white;
+    padding: 0.85rem 2rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.95rem; font-weight: 500;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--green-mid);
+    padding: 0.85rem 1.5rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.95rem; font-weight: 500;
+    border: 1.5px solid var(--green-light);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--green-mid); background: rgba(45,106,79,0.05); }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual { animation: fadeUp 0.8s ease 0.2s both; }
+  .recipe-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(27,67,50,0.1);
+    position: relative;
+    border: 1px solid rgba(45,106,79,0.08);
+  }
+  .recipe-card::before {
+    content: '';
+    position: absolute; top: -12px; right: 24px;
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border-radius: 12px;
+    transform: rotate(15deg);
+  }
+  .recipe-emoji {
+    font-size: 3.5rem; margin-bottom: 1rem; display: block;
+  }
+  .recipe-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--green-deep);
+    margin-bottom: 0.5rem;
+  }
+  .recipe-desc {
+    font-size: 0.88rem; color: var(--text-muted);
+    line-height: 1.6; margin-bottom: 1.5rem;
+  }
+  .recipe-macros {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
+  }
+  .macro-chip {
+    background: var(--cream);
+    border-radius: 10px; padding: 0.6rem;
+    text-align: center;
+  }
+  .macro-value { font-size: 1rem; font-weight: 700; color: var(--green-deep); }
+  .macro-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .recipe-badges { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .badge {
+    padding: 0.3rem 0.75rem; border-radius: 100px;
+    font-size: 0.72rem; font-weight: 500;
+  }
+  .badge-green { background: var(--green-light); color: var(--green-deep); }
+  .badge-gold { background: var(--gold-light); color: #5a4000; }
+  .badge-amber { background: #FFE8D6; color: #7a3500; }
+
+  /* floating cards */
+  .float-card {
+    position: absolute;
+    background: white; border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    box-shadow: 0 8px 30px rgba(27,67,50,0.12);
+    font-size: 0.82rem; font-weight: 500;
+    animation: float 3s ease-in-out infinite;
+    border: 1px solid rgba(45,106,79,0.1);
+  }
+  .float-1 { right: -30px; top: 30%; animation-delay: 0s; color: var(--green-deep); }
+  .float-2 { left: -20px; bottom: 25%; animation-delay: 1.5s; color: var(--amber); }
+
+  .hero-right { position: relative; }
+
+  /* ── STATEMENT ── */
+  .statement {
+    background: var(--green-deep);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+  .statement-inner { max-width: 800px; margin: 0 auto; }
+  .statement h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: white; line-height: 1.3; margin-bottom: 1.5rem;
+  }
+  .statement h2 em { color: var(--gold); font-style: italic; }
+  .statement p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.75);
+    line-height: 1.8; font-weight: 300;
+  }
+  .statement-stats {
+    display: flex; justify-content: center; gap: 4rem;
+    margin-top: 3rem; padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+
+  /* ── THE SYSTEM ── */
+  .system-section {
+    padding: 6rem 4rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-tag {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--green-mid); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--green-deep); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--text-muted);
+    max-width: 560px; line-height: 1.7; margin-bottom: 3.5rem; font-weight: 300;
+  }
+
+  .laws-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .law-card {
+    background: white; border-radius: 16px; padding: 1.75rem;
+    border: 1px solid rgba(45,106,79,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .law-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(27,67,50,0.1); }
+  .law-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--green-light);
+    line-height: 1; margin-bottom: 0.75rem;
+  }
+  .law-title { font-weight: 600; font-size: 1rem; color: var(--green-deep); margin-bottom: 0.5rem; }
+  .law-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── RECIPES ── */
+  .recipes-section {
+    background: var(--green-deep);
+    padding: 6rem 4rem;
+  }
+  .recipes-inner { max-width: 1200px; margin: 0 auto; }
+  .recipes-section .section-title { color: white; }
+  .recipes-section .section-tag { color: var(--green-light); }
+  .recipes-section .section-sub { color: rgba(255,255,255,0.65); }
+
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .recipe-mini {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1.75rem;
+    transition: background 0.2s;
+  }
+  .recipe-mini:hover { background: rgba(255,255,255,0.11); }
+  .recipe-mini-emoji { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+  .recipe-mini-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: white; margin-bottom: 0.4rem;
+  }
+  .recipe-mini-desc { font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 1.1rem; }
+  .recipe-mini-stats { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .mini-stat {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+    padding: 0.25rem 0.65rem; border-radius: 100px; font-size: 0.72rem; font-weight: 500;
+  }
+  .mini-stat.gold { background: rgba(212,175,55,0.2); color: var(--gold); }
+
+  /* ── ABOUT ── */
+  .about-section {
+    padding: 6rem 4rem;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    background: var(--gold-light);
+    border-radius: 20px; padding: 2.5rem;
+    border: 1px solid rgba(212,175,55,0.3);
+    position: relative;
+  }
+  .keto-stats {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .keto-stat {
+    display: flex; align-items: center; justify-content: space-between;
+    background: white; border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .keto-label { font-size: 0.88rem; color: var(--text-muted); }
+  .keto-result { font-weight: 700; font-size: 1rem; }
+  .keto-result.zero { color: #dc2626; }
+  .keto-result.win { color: var(--green-mid); }
+  .keto-explanation {
+    margin-top: 1.25rem;
+    background: var(--green-light); border-radius: 12px; padding: 1rem;
+    font-size: 0.82rem; color: var(--green-deep); line-height: 1.6;
+    font-style: italic;
+  }
+
+  .about-text blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; line-height: 1.5;
+    color: var(--green-deep); margin-bottom: 1.5rem;
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+  .about-text p {
+    color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;
+    font-weight: 300; font-size: 0.95rem;
+  }
+  .conditions-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .condition-tag {
+    background: white; border: 1px solid rgba(45,106,79,0.2);
+    color: var(--green-deep); padding: 0.3rem 0.8rem;
+    border-radius: 100px; font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--cream);
+    padding: 6rem 4rem;
+    text-align: center;
+    border-top: 1px solid rgba(45,106,79,0.1);
+  }
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--green-deep); margin-bottom: 1rem; line-height: 1.3;
+  }
+  .cta-section p {
+    color: var(--text-muted); margin-bottom: 2.5rem;
+    line-height: 1.7; font-weight: 300;
+  }
+  .email-form {
+    display: flex; gap: 0.75rem; max-width: 480px; margin: 0 auto;
+  }
+  .email-input {
+    flex: 1; padding: 0.85rem 1.2rem;
+    border: 1.5px solid rgba(45,106,79,0.2); border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    background: white; outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input:focus { border-color: var(--green-mid); }
+  .email-submit {
+    background: var(--green-mid); color: white;
+    padding: 0.85rem 1.75rem; border-radius: 100px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .email-submit:hover { background: var(--green-deep); }
+  .cta-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep); color: rgba(255,255,255,0.5);
+    padding: 2.5rem 4rem; display: flex;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: white;
+  }
+  footer .footer-logo span { color: var(--gold); }
+  footer p { font-size: 0.82rem; }
+  .footer-tripas { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero-visual .float-card { display: none; }
+    .about-section { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+    .statement { padding: 4rem 1.5rem; }
+    .system-section, .recipes-section .recipes-inner, .cta-section { padding: 4rem 1.5rem; }
+    .recipes-section { padding: 4rem 1.5rem; }
+    .statement-stats { gap: 2rem; }
+    .email-form { flex-direction: column; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">uni<span>bod</span></div>
+  <ul class="nav-links">
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#system">The System</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Get free recipes →</a>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--cream);">
+<div class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">🌿 Real food for complex bodies</span>
+    <h1>You can eat more than <em>cardboard</em>.</h1>
+    <p class="hero-sub">
+      A food system for people with MCAS, EDS, POTS, SIBO, dysautonomia, and all the conditions nobody talks about together. 
+      Built by someone who lives with all of them.
+    </p>
+    <div class="hero-proof">
+      <div class="proof-pill"><div class="proof-dot"></div>MCAS-safe recipes</div>
+      <div class="proof-pill"><div class="proof-dot"></div>Real macros, real science</div>
+      <div class="proof-pill"><div class="proof-dot"></div>D'Adamo Gatherer aligned</div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#recipes" class="btn-primary">Browse recipes ↓</a>
+      <a href="#system" class="btn-ghost">The system</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="float-card float-1">🧬 Ratio P:C 2.7:1 ✅</div>
+    <div class="float-card float-2">❄️ Thermal Law applied</div>
+    <div class="recipe-card">
+      <span class="recipe-emoji">🎃</span>
+      <div class="recipe-name">Pumpkin Shepherd's Pie</div>
+      <p class="recipe-desc">Traditional comfort food reimagined — pumpkin mash instead of potato, turkey filling, walnut oil drizzle. Batch-friendly, MCAS-safe, delicious.</p>
+      <div class="recipe-macros">
+        <div class="macro-chip"><div class="macro-value">480</div><div class="macro-label">kcal</div></div>
+        <div class="macro-chip"><div class="macro-value">38g</div><div class="macro-label">protein</div></div>
+        <div class="macro-chip"><div class="macro-value">18g</div><div class="macro-label">net carbs</div></div>
+        <div class="macro-chip"><div class="macro-value">2.1:1</div><div class="macro-label">P:C ratio</div></div>
+      </div>
+      <div class="recipe-badges">
+        <span class="badge badge-green">◊ MCAS-safe</span>
+        <span class="badge badge-gold">Gatherer ◊</span>
+        <span class="badge badge-amber">Batch friendly</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="statement-inner">
+    <h2>The internet will tell you to eliminate <em>everything</em>.<br>We say: learn what works <em>for you</em>.</h2>
+    <p>There are 400-item avoid lists everywhere. What nobody gives you is a system that actually lets you eat food you love — with the science behind why it works for your specific body.</p>
+    <div class="statement-stats">
+      <div>
+        <span class="stat-num">30+</span>
+        <div class="stat-label">tested recipes</div>
+      </div>
+      <div>
+        <span class="stat-num">4</span>
+        <div class="stat-label">conditions covered</div>
+      </div>
+      <div>
+        <span class="stat-num">5×</span>
+        <div class="stat-label">better P:C ratio than standard</div>
+      </div>
+      <div>
+        <span class="stat-num">−3.3kg</span>
+        <div class="stat-label">in 15 days (where 28 days keto = 0)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SYSTEM -->
+<section class="system-section" id="system">
+  <div class="section-tag">The Foundation</div>
+  <div class="section-title">Five laws that govern every recipe</div>
+  <p class="section-sub">Every recipe on unibod follows these principles — not because they sound good, but because they're based on real SNP data, real histamine responses, and 42 years of lived interoception.</p>
+
+  <div class="laws-grid">
+    <div class="law-card">
+      <div class="law-num">01</div>
+      <div class="law-title">Sips, never waves</div>
+      <p class="law-text">Max 22g net carbs per meal. Small, distributed doses that a metabolically constrained pancreas can actually handle. No glucose tsunamis.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-num">02</div>
+      <div class="law-title">Always with an escort</div>
+      <p class="law-text">Carbs never travel alone. Every gram of carbohydrate is accompanied by protein and fat — the escort slows absorption and protects your pancreas.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-num">03</div>
+      <div class="law-title">The Thermal Law</div>
+      <p class="law-text">Cold > lukewarm > hot. Heat triggers mast cell degranulation. Cold food is not just a preference — it's anti-histamine therapy on a plate.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-num">04</div>
+      <div class="law-title">Vegetables: always cooked</div>
+      <p class="law-text">MCAS + complex digestion = no raw vegetables (except tomato ◊). Sautéed, steamed, roasted, wok-fried — always. This is non-negotiable.</p>
+    </div>
+    <div class="law-card">
+      <div class="law-num">05</div>
+      <div class="law-title">Protein is the center</div>
+      <p class="law-text">Build the plate from the inside out: protein first, then fat, then the small carb companion. Not the other way around. Always.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="recipes-section" id="recipes">
+  <div class="recipes-inner">
+    <div class="section-tag">The Grimoire</div>
+    <div class="section-title">Recipes that look like food.<br>Because they are food.</div>
+    <p class="section-sub">Every recipe has three things most recipe sites don't: the molecular mechanism, the D'Adamo status, and the honest macro breakdown.</p>
+
+    <div class="recipes-grid">
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🍫❄️</span>
+        <div class="recipe-mini-name">Chocolate Overnight Oats</div>
+        <p class="recipe-mini-desc">Tastes like mousse. Is breakfast. Five superfoods. Batch Sunday → eat Tuesday without thinking.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">358 kcal</span>
+          <span class="mini-stat">1.14:1 P:C</span>
+          <span class="mini-stat gold">◊◊◊◊◊</span>
+          <span class="mini-stat">MCAS-safe ❄️</span>
+        </div>
+      </div>
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🍕</span>
+        <div class="recipe-mini-name">Karina's Pizza v2.0</div>
+        <p class="recipe-mini-desc">Oat + walnut + flaxseed base. Turkey + farmer cheese topping. P:C ratio 2.7:1. Better than Domino's in every possible way.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">470 kcal</span>
+          <span class="mini-stat">2.7:1 P:C</span>
+          <span class="mini-stat gold">◊ Gatherer</span>
+          <span class="mini-stat">Batch ✅</span>
+        </div>
+      </div>
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🥘</span>
+        <div class="recipe-mini-name">Anti-MCAS Turkey Curry</div>
+        <p class="recipe-mini-desc">Curry ◊ + turmeric ◊ + walnut milk. Double anti-inflammatory. The mast cells don't stand a chance.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">440 kcal</span>
+          <span class="mini-stat">2.7:1 P:C</span>
+          <span class="mini-stat gold">◊◊◊</span>
+          <span class="mini-stat">Freezer-friendly</span>
+        </div>
+      </div>
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🪴🍫</span>
+        <div class="recipe-mini-name">Dirt Cake</div>
+        <p class="recipe-mini-desc">Walnutella + ricotta + 'dirt' of crushed walnuts + cacao. Looks like a plant. Tastes like a good day. Zero guilt required.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">280 kcal</span>
+          <span class="mini-stat">1.0:1 P:C</span>
+          <span class="mini-stat gold">◊◊◊</span>
+          <span class="mini-stat">Sweet tooth ✅</span>
+        </div>
+      </div>
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🐟</span>
+        <div class="recipe-mini-name">The 29-Hit Fish Tortilla</div>
+        <p class="recipe-mini-desc">White fish + eggs + farmer cheese. 14:1 P:C ratio. The dinner that makes your pancreas very, very happy.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">380 kcal</span>
+          <span class="mini-stat">14:1 P:C 🏆</span>
+          <span class="mini-stat gold">Superfood</span>
+          <span class="mini-stat">15 min ⚡</span>
+        </div>
+      </div>
+      <div class="recipe-mini">
+        <span class="recipe-mini-emoji">🍑</span>
+        <div class="recipe-mini-name">No-Bake Peach Ricotta Tart</div>
+        <p class="recipe-mini-desc">Almond + walnut base. Ricotta filling. Peach ◊ topping. No oven. No stress. Looks like a restaurant dessert.</p>
+        <div class="recipe-mini-stats">
+          <span class="mini-stat">240 kcal</span>
+          <span class="mini-stat">1.25:1 P:C</span>
+          <span class="mini-stat gold">◊◊ Gatherer</span>
+          <span class="mini-stat">Fridge only ❄️</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 3rem;">
+      <a href="#newsletter" class="btn-primary" style="background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.2);">
+        Get the full Grimoire →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <div class="keto-stats">
+      <div style="font-size:0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; font-weight: 500;">The experiment log</div>
+      <div class="keto-stat">
+        <span class="keto-label">Keto, 28 days straight</span>
+        <span class="keto-result zero">0g lost</span>
+      </div>
+      <div class="keto-stat">
+        <span class="keto-label">Fasting, 14 days</span>
+        <span class="keto-result zero">0g lost</span>
+      </div>
+      <div class="keto-stat">
+        <span class="keto-label">Unibod protocol, 15 days</span>
+        <span class="keto-result win">−3.3 kg ✓</span>
+      </div>
+    </div>
+    <div class="keto-explanation">
+      "My body has 7 genetic failure points in the insulin cascade. Keto requires fast fat burning — my genetics: slow. Fasting activated three survival brakes simultaneously. The protocol worked because it stopped fighting my biology."
+    </div>
+
+    <div style="margin-top: 1.25rem; background: white; border-radius: 12px; padding: 1.1rem 1.25rem;">
+      <div style="font-size:0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; font-weight: 500;">The domino sequence</div>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <div style="display:flex; align-items:center; gap: 0.6rem; font-size: 0.83rem;">
+          <span style="background: var(--gold-light); color: #5a4000; padding: 0.2rem 0.6rem; border-radius: 100px; font-weight: 600; white-space: nowrap;">Age 40</span>
+          <span style="color: var(--text-muted);">Autism diagnosis → the first domino falls</span>
+        </div>
+        <div style="display:flex; align-items:center; gap: 0.6rem; font-size: 0.83rem;">
+          <span style="background: var(--green-light); color: var(--green-deep); padding: 0.2rem 0.6rem; border-radius: 100px; font-weight: 600; white-space: nowrap;">Then</span>
+          <span style="color: var(--text-muted);">hEDS, MCAS, dysautonomia, PCOS, PMDD</span>
+        </div>
+        <div style="display:flex; align-items:center; gap: 0.6rem; font-size: 0.83rem;">
+          <span style="background: #FFE8D6; color: #7a3500; padding: 0.2rem 0.6rem; border-radius: 100px; font-weight: 600; white-space: nowrap;">Now</span>
+          <span style="color: var(--green-deep); font-weight: 500;">Building the tools that didn't exist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-tag">The person behind it</p>
+    <blockquote>"My body self-medicated with pharmacological precision for 42 years without me knowing."</blockquote>
+
+    <p>I'm Karina — based in Santiago, Chile. At 40, an autism diagnosis started a chain reaction: hEDS, MCAS, dysautonomia, PCOS, PMDD. Each diagnosis explained the previous one. One condition, multiple expressions. The dominoes had been falling for decades. I just didn't have the words yet.</p>
+
+    <p>I almost became a doctor. Instead, I became my own most complex patient — with an IQ of 170, 20 years of NLP practice, a medicinal garden full of lavender and 30 varieties of mint, and a gut I call Tripas who has been right about food longer than any specialist.</p>
+
+    <p>I rejected sugar before knowing I couldn't process it. Chose turkey before reading D'Adamo. Discovered the cold food rule before any paper explained mast cell thermal triggers. My SNP data later confirmed what my body had known all along: 7 genetic failure points in the insulin cascade, GLUT4 T/T Gatherer genotype, slow fat metabolism. The science gave names to the instincts.</p>
+
+    <p>Unibod exists because <strong style="color: var(--green-deep);">complex conditions are hard enough without also having to figure out what to eat.</strong> There are people working to make this easier — to give you one less thing to worry about. I want to be one of those people.</p>
+
+    <p>The Pumpkin Shepherd's Pie on Tuesday is the proof it works. 🎃</p>
+
+    <p style="font-weight: 500; color: var(--green-deep);">Tripas approves. That's the only test that matters. 🐔</p>
+
+    <div class="conditions-list">
+      <span class="condition-tag">Autism (dx age 40)</span>
+      <span class="condition-tag">hEDS</span>
+      <span class="condition-tag">MCAS</span>
+      <span class="condition-tag">Dysautonomia</span>
+      <span class="condition-tag">PCOS</span>
+      <span class="condition-tag">PMDD</span>
+      <span class="condition-tag">GLUT4 T/T</span>
+      <span class="condition-tag">Low insulin production</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / NEWSLETTER -->
+<section class="cta-section" id="newsletter">
+  <div class="cta-inner">
+    <h2>One recipe a week.<br>Always medicinal. Always delicious.</h2>
+    <p>Join the list. Get one tested, macro'd, science-backed recipe every week — with the explanation of why it works for complex bodies.</p>
+    <form class="email-form" onsubmit="return false;">
+      <input type="email" class="email-input" placeholder="your@email.com">
+      <button class="email-submit" type="submit">Join free →</button>
+    </form>
+    <p class="cta-note">No spam. No diet culture. Just food that works. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">uni<span>bod</span>.me</div>
+  <p>Real food for complex bodies.</p>
+  <div class="footer-tripas">🐔 Tripas approved.</div>
+</footer>
+
+</body>
+</html>
